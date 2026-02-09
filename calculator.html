@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Calculator</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f4f7f6;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      .calculator {
+        background-color: #2c3e50;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        width: 300px;
+      }
+
+      #display {
+        width: 100%;
+        height: 50px;
+        background-color: #ecf0f1;
+        border: none;
+        margin-bottom: 15px;
+        text-align: right;
+        padding: 10px;
+        font-size: 2rem;
+        color: #333;
+        border-radius: 5px;
+        /* Prevent user from typing letters */
+        pointer-events: none;
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+
+      button {
+        padding: 20px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      button:hover {
+        opacity: 0.8;
+      }
+
+      /* Number Buttons */
+      .btn-num {
+        background-color: #34495e;
+        color: white;
+      }
+
+      /* Operator Buttons (+ - * /) */
+      .btn-op {
+        background-color: #f39c12;
+        color: white;
+      }
+
+      /* Clear Button */
+      .btn-clear {
+        background-color: #e74c3c;
+        color: white;
+      }
+
+      /* Equal Button */
+      .btn-equal {
+        background-color: #2ecc71;
+        color: white;
+        grid-column: span 2; /* Make it wider */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <input type="text" id="display" readonly />
+
+      <div class="buttons">
+        <button class="btn-clear" onclick="clearDisplay()">C</button>
+        <button class="btn-op" onclick="appendToDisplay('/')">/</button>
+        <button class="btn-op" onclick="appendToDisplay('*')">*</button>
+        <button class="btn-op" onclick="deleteLast()">⌫</button>
+
+        <button class="btn-num" onclick="appendToDisplay('7')">7</button>
+        <button class="btn-num" onclick="appendToDisplay('8')">8</button>
+        <button class="btn-num" onclick="appendToDisplay('9')">9</button>
+        <button class="btn-op" onclick="appendToDisplay('-')">-</button>
+
+        <button class="btn-num" onclick="appendToDisplay('4')">4</button>
+        <button class="btn-num" onclick="appendToDisplay('5')">5</button>
+        <button class="btn-num" onclick="appendToDisplay('6')">6</button>
+        <button class="btn-op" onclick="appendToDisplay('+')">+</button>
+
+        <button class="btn-num" onclick="appendToDisplay('1')">1</button>
+        <button class="btn-num" onclick="appendToDisplay('2')">2</button>
+        <button class="btn-num" onclick="appendToDisplay('3')">3</button>
+        <button class="btn-equal" onclick="calculateResult()">=</button>
+
+        <button class="btn-num" onclick="appendToDisplay('0')">0</button>
+        <button class="btn-num" onclick="appendToDisplay('.')">.</button>
+      </div>
+    </div>
+
+    <script>
+      // This is the "Brain" of the calculator
+      const display = document.getElementById("display");
+
+      // Function to add numbers/operators to screen
+      function appendToDisplay(input) {
+        display.value += input;
+      }
+
+      // Function to clear the screen
+      function clearDisplay() {
+        display.value = "";
+      }
+
+      // Function to delete the last character
+      function deleteLast() {
+        display.value = display.value.slice(0, -1);
+      }
+
+      // Function to calculate the result
+      function calculateResult() {
+        try {
+          // eval() is a built-in JS function that does the math for you
+          display.value = eval(display.value);
+        } catch (error) {
+          display.value = "Error";
+        }
+      }
+    </script>
+  </body>
+</html>
